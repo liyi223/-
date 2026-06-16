@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>庄浪县富强羽毛球馆预约</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    background: #edf6ef;
+    color: #102018;
+    min-height: 100vh;
+  }
+  .app {
+    max-width: 500px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #fbfffc 0%, #eef8f1 100%);
+    position: relative;
+    padding-bottom: 86px;
+  }
+  .top {
+    padding: 26px 20px 22px;
+    color: white;
+    background:
+      linear-gradient(135deg, rgba(10, 90, 50, .96), rgba(17, 153, 83, .9)),
+      radial-gradient(circle at 82% 12%, rgba(255,255,255,.32), transparent 34%);
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  .top::after {
+    content: "";
+    position: absolute;
+    right: -42px;
+    top: 10px;
+    width: 170px;
+    height: 170px;
+    border-radius: 999px;
+    border: 26px solid rgba(255,255,255,.08);
+  }
+  .brand {
+    position: relative;
+    z-index: 1;
+    font-size: 13px;
+    opacity: .9;
+    letter-spacing: .1em;
+  }
+  .top h1 {
+    position: relative;
+    z-index: 1;
+    margin-top: 10px;
+    font-size: 27px;
+    letter-spacing: -1px;
+  }
+  .top p {
+    position: relative;
+    z-index: 1;
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.7;
+    opacity: .92;
+    max-width: 340px;
+  }
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: -20px 16px 18px;
+    position: relative;
+    z-index: 4;
+  }
+  .summary div {
+    background: rgba(255,255,255,.96);
+    border-radius: 15px;
+    padding: 14px 10px;
+    box-shadow: 0 12px 28px rgba(26, 100, 55, .12);
+    border: 1px solid rgba(35, 110, 68, .08);
+  }
+  .summary b {
+    display: block;
+    font-size: 21px;
+    color: #118445;
+  }
+  .summary span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #6d7d72;
+  }
+  .page {
+    display: none;
+    padding: 0 16px 20px;
+    animation: fade .25s ease;
+  }
+  .page.active { display: block; }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section-title {
+    margin: 18px 2px 12px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .section-title h2 { font-size: 20px; }
+  .section-title small {
+    color: #6c7d72;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .panel {
+    background: #fff;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(20, 105, 61, .08);
+    box-shadow: 0 12px 30px rgba(29, 95, 55, .08);
+  }
+  .panel strong {
+    display: block;
+    color: #0d6f38;
+    margin-bottom: 8px;
+  }
+  .panel p, .panel li {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #4c5f53;
+  }
+  .panel ul { padding-left: 18px; }
+  label {
+    display: block;
+    color: #5e7165;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  input, textarea {
+    width: 100%;
+    border: 1px solid #dbe7de;
+    border-radius: 13px;
+    padding: 0 12px;
+    outline: none;
+    font-size: 14px;
+    background: #fbfffc;
+  }
+  input { height: 42px; }
+  textarea {
+    min-height: 82px;
+    padding-top: 12px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+  input:focus, textarea:focus {
+    border-color: #20a35c;
+    box-shadow: 0 0 0 3px rgba(32, 163, 92, .12);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .time-list { display: grid; gap: 10px; }
+  .time-btn {
+    width: 100%;
+    border: 1px solid rgba(20, 105, 61, .1);
+    background: white;
+    border-radius: 14px;
+    padding: 13px 14px;
+    text-align: left;
+    cursor: pointer;
+    color: #22342a;
+    transition: .2s ease;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .time-btn span { font-size: 14px; }
+  .time-btn small { color: #74857b; }
+  .time-btn.selected {
+    background: #102018;
+    color: #fff;
+    border-color: #102018;
+  }
+  .time-btn.selected small { color: rgba(255,255,255,.72); }
+  .court-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .court {
+    border: 0;
+    text-align: left;
+    background: white;
+    border-radius: 18px;
+    padding: 16px;
+    min-height: 112px;
+    box-shadow: 0 12px 30px rgba(29, 95, 55, .08);
+    border: 1px solid rgba(20, 105, 61, .08);
+    cursor: pointer;
+    transition: .2s ease;
+  }
+  .court:hover { transform: translateY(-2px); }
+  .court.selected {
+    background: linear-gradient(135deg, #0f7c3f, #20b868);
+    color: #fff;
+  }
+  .court.disabled {
+    opacity: .48;
+    filter: grayscale(.25);
+    cursor: not-allowed;
+  }
+  .court b { font-size: 18px; }
+  .court span {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #718176;
+    line-height: 1.45;
+  }
+  .court.selected span { color: rgba(255,255,255,.86); }
+  .submit, .secondary {
+    width: 100%;
+    height: 50px;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 16px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .submit {
+    background: linear-gradient(135deg, #0f7c3f, #20b868);
+    box-shadow: 0 14px 26px rgba(22, 151, 76, .24);
+  }
+  .secondary {
+    background: #102018;
+    box-shadow: 0 12px 22px rgba(16, 32, 24, .14);
+  }
+  .booking-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(20, 105, 61, .08);
+    box-shadow: 0 12px 30px rgba(29, 95, 55, .08);
+  }
+  .line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .line b, .line strong { color: #0d6f38; }
+  .line span { color: #607269; }
+  .empty {
+    padding: 36px 18px;
+    text-align: center;
+    color: #7a8b81;
+    background: rgba(255,255,255,.72);
+    border-radius: 18px;
+    border: 1px dashed rgba(20, 105, 61, .18);
+    line-height: 1.8;
+  }
+  .status-grid { display: grid; gap: 12px; }
+  .status-court {
+    background: white;
+    border-radius: 18px;
+    padding: 16px;
+    border: 1px solid rgba(20, 105, 61, .08);
+    box-shadow: 0 12px 30px rgba(29, 95, 55, .08);
+  }
+  .status-court h3 {
+    color: #0d6f38;
+    margin-bottom: 10px;
+  }
+  .status-item {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid #edf3ef;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .status-item:first-of-type { border-top: 0; }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    height: 24px;
+    padding: 0 8px;
+    margin-right: 6px;
+    border-radius: 999px;
+    font-size: 12px;
+    background: #e8f7ed;
+    color: #138048;
+  }
+  .tag.busy {
+    background: #fff0e8;
+    color: #d36a20;
+  }
+  .tag.lock {
+    background: #edf0f2;
+    color: #7a8288;
+  }
+  .post {
+    background: #f7fbf8;
+    border-radius: 14px;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid rgba(20, 105, 61, .08);
+  }
+  .post h4 {
+    color: #0d6f38;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .post p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .bottom-nav {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: min(500px, 100%);
+    height: 76px;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(16px);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(20, 105, 61, .1);
+    z-index: 20;
+  }
+  .tab {
+    border: 0;
+    background: transparent;
+    color: #7c8b82;
+    font-size: 12px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    gap: 4px;
+  }
+  .tab i {
+    font-style: normal;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    border: 1px solid currentColor;
+    font-size: 12px;
+  }
+  .tab.active {
+    color: #0e7a3e;
+    font-weight: 700;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 94px;
+    width: max-content;
+    max-width: calc(100% - 40px);
+    transform: translateX(-50%) translateY(20px);
+    background: #102018;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .25s ease;
+    z-index: 80;
+    text-align: center;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  @media (max-width: 380px) {
+    .form-grid, .court-grid { grid-template-columns: 1fr; }
+    .status-item { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">ZHUANGLANG FUQIANG BADMINTON</div>
+    <h1>庄浪县富强羽毛球馆预约</h1>
+    <p>营业时间 06:30-22:30，共 6 片场地。预约需填写真实姓名与手机号。</p>
+  </header>
+
+  <div class="summary">
+    <div><b>6</b><span>片场地</span></div>
+    <div><b>8</b><span>预约时段</span></div>
+    <div><b>16h</b><span>每日营业</span></div>
+  </div>
+
+  <main>
+    <section class="page active" id="noticePage">
+      <div class="section-title">
+        <h2>球馆公告</h2>
+        <small>公告 / 交流</small>
+      </div>
+
+      <div class="panel">
+        <strong>服务信息</strong>
+        <p>拉线、装备、训练服务：田继锋</p>
+        <p>微信号：TJF18793830262</p>
+        <p>联系人：李丽珍 16609335349，微信同号</p>
+      </div>
+
+      <div class="panel">
+        <strong>公告栏</strong>
+        <p>用于发布球馆信息、特殊安排、临时通知。</p>
+        <div id="noticePosts"></div>
+        <label style="margin-top:12px;">发布球馆公告</label>
+        <textarea id="noticeText" placeholder="请输入球馆公告内容"></textarea>
+        <button class="secondary" onclick="addPost('notice')">发布公告</button>
+      </div>
+
+      <div class="panel">
+        <strong>交流栏 / 失物招领</strong>
+        <p>用于发布失物招领和物品认领信息。</p>
+        <div id="lostPosts"></div>
+        <label style="margin-top:12px;">发布失物招领</label>
+        <textarea id="lostText" placeholder="例如：今晚在3号场捡到一支球拍，请联系前台"></textarea>
+        <button class="secondary" onclick="addPost('lost')">发布信息</button>
+      </div>
+
+      <div class="panel">
+        <strong>用户须知</strong>
+        <ul>
+          <li>预约信息需要真实姓名进行预约，否则视为无效预约。</li>
+          <li>特殊情况以继锋体育发布消息为准。</li>
+          <li>公告栏和交流栏用于发布失物招领和球馆公告，请不要发送其他内容。</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <strong>固定不可预约时间</strong>
+        <p>每周以下时间，1号、2号、3号场地不可预约：</p>
+        <ul>
+          <li>周五晚上：19:00-22:30</li>
+          <li>周六早上：10:00-12:00，晚上：19:00-22:30</li>
+          <li>周日早上：10:00-12:00</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <strong>特殊预约规则</strong>
+        <p>每周五、周六、周日的第六段 17:00-19:00、第七段 19:00-20:50、第八段 20:50-22:30，必须在前一天晚上 21:00-22:00 预约，其他时间不可预约。</p>
+        <p>除此之外，场地平时可以当天随时预约；场地使用时间过后，该场地不可预约。</p>
+      </div>
+    </section>
+
+    <section class="page" id="bookingPage">
+      <div class="section-title">
+        <h2>球场预约</h2>
+        <small>选择日期、时段、场地</small>
+      </div>
+
+      <div class="panel">
+        <label>预约日期</label>
+        <input type="date" id="dateInput" />
+      </div>
+
+      <div class="panel">
+        <div class="form-grid">
+          <div>
+            <label>真实姓名</label>
+            <input id="nameInput" placeholder="请输入真实姓名" />
+          </div>
+          <div>
+            <label>手机号</label>
+            <input id="phoneInput" placeholder="请输入手机号" maxlength="11" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>选择时间段</h2>
+        <small id="timeHint">共8段</small>
+      </div>
+      <div class="time-list" id="timeList"></div>
+
+      <div class="section-title">
+        <h2>选择场地</h2>
+        <small id="courtHint">共6片</small>
+      </div>
+      <div class="court-grid" id="courtGrid"></div>
+
+      <button class="submit" onclick="submitBooking()">确认预约</button>
+    </section>
+
+    <section class="page" id="minePage">
+      <div class="section-title">
+        <h2>我的预约</h2>
+        <small>当天情况与总时长</small>
+      </div>
+      <div class="panel">
+        <div class="line"><span>今日打球总时长</span><b id="totalDuration">0分钟</b></div>
+        <div class="line"><span>今日预约次数</span><b id="todayCount">0次</b></div>
+      </div>
+      <div id="myBookings"></div>
+
+      <div class="section-title">
+        <h2>当天预约情况</h2>
+        <small>今日全部场地</small>
+      </div>
+      <div class="status-grid" id="mineStatusGrid"></div>
+    </section>
+
+    <section class="page" id="statusPage">
+      <div class="section-title">
+        <h2>预约情况</h2>
+        <small>只显示真实预约</small>
+      </div>
+      <div class="panel">
+        <label>查看日期</label>
+        <input type="date" id="statusDateInput" />
+      </div>
+      <div class="status-grid" id="statusGrid"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="tab active" onclick="switchTab('noticePage', this)"><i>公</i>球馆公告</button>
+    <button class="tab" onclick="switchTab('bookingPage', this)"><i>约</i>球场预约</button>
+    <button class="tab" onclick="switchTab('minePage', this)"><i>我</i>我的预约</button>
+    <button class="tab" onclick="switchTab('statusPage', this)"><i>况</i>预约情况</button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const times = [
+    { label: "第一段", value: "06:30-08:10", start: "06:30", end: "08:10", minutes: 100 },
+    { label: "第二段", value: "08:10-09:50", start: "08:10", end: "09:50", minutes: 100 },
+    { label: "第三段", value: "09:50-12:00", start: "09:50", end: "12:00", minutes: 130 },
+    { label: "第四段", value: "12:00-15:00", start: "12:00", end: "15:00", minutes: 180 },
+    { label: "第五段", value: "15:00-17:00", start: "15:00", end: "17:00", minutes: 120 },
+    { label: "第六段", value: "17:00-19:00", start: "17:00", end: "19:00", minutes: 120 },
+    { label: "第七段", value: "19:00-20:50", start: "19:00", end: "20:50", minutes: 110 },
+    { label: "第八段", value: "20:50-22:30", start: "20:50", end: "22:30", minutes: 100 }
+  ];
+
+  const courts = [1, 2, 3, 4, 5, 6];
+  let selectedTime = "";
+  let selectedCourt = null;
+
+  function today() {
+    const d = new Date();
+    return formatDate(d);
+  }
+
+  function formatDate(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function toMinutes(hhmm) {
+    const [h, m] = hhmm.split(":").map(Number);
+    return h * 60 + m;
+  }
+
+  function nowMinutes() {
+    const d = new Date();
+    return d.getHours() * 60 + d.getMinutes();
+  }
+
+  function getBookings() {
+    return JSON.parse(localStorage.getItem("fuqiangBookings") || "[]");
+  }
+
+  function saveBooking(item) {
+    const bookings = getBookings();
+    bookings.unshift(item);
+    localStorage.setItem("fuqiangBookings", JSON.stringify(bookings));
+  }
+
+  function getPosts(type) {
+    return JSON.parse(localStorage.getItem("fuqiangPosts_" + type) || "[]");
+  }
+
+  function initDefaultPosts() {
+    if (!localStorage.getItem("fuqiangPosts_notice")) {
+      localStorage.setItem("fuqiangPosts_notice", JSON.stringify([
+        { title: "球馆公告", text: "欢迎使用庄浪县富强羽毛球馆预约系统，请按规则预约场地。", time: today() }
+      ]));
+    }
+    if (!localStorage.getItem("fuqiangPosts_lost")) {
+      localStorage.setItem("fuqiangPosts_lost", JSON.stringify([
+        { title: "失物招领", text: "交流栏用于发布失物招领信息，请勿发送无关内容。", time: today() }
+      ]));
+    }
+  }
+
+  function isWeekendSpecial(date, time) {
+    const day = new Date(date + "T00:00:00").getDay();
+    const isFriSatSun = day === 5 || day === 6 || day === 0;
+    return isFriSatSun && ["17:00-19:00", "19:00-20:50", "20:50-22:30"].includes(time);
+  }
+
+  function isInSpecialBookingWindow(date) {
+    const now = new Date();
+    const tomorrow = formatDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+    const minute = nowMinutes();
+    return date === tomorrow && minute >= 21 * 60 && minute < 22 * 60;
+  }
+
+  function isFixedDisabled(date, court, time) {
+    const day = new Date(date + "T00:00:00").getDay();
+    if (court > 3) return false;
+    const fridayNight = day === 5 && (time === "19:00-20:50" || time === "20:50-22:30");
+    const saturdayMorning = day === 6 && time === "09:50-12:00";
+    const saturdayNight = day === 6 && (time === "19:00-20:50" || time === "20:50-22:30");
+    const sundayMorning = day === 0 && time === "09:50-12:00";
+    return fridayNight || saturdayMorning || saturdayNight || sundayMorning;
+  }
+
+  function isPastTime(date, time) {
+    const t = times.find(x => x.value === time);
+    if (date !== today()) return false;
+    return nowMinutes() >= toMinutes(t.end);
+  }
+
+  function isDateAllowed(date, time) {
+    if (!time) return { ok: true, reason: "请选择时间段" };
+    if (isWeekendSpecial(date, time)) {
+      if (isInSpecialBookingWindow(date)) return { ok: true, reason: "可在前一天21:00-22:00预约" };
+      return { ok: false, reason: "需前一天21:00-22:00预约" };
+    }
+    if (date !== today()) return { ok: false, reason: "普通时段仅当天预约" };
+    if (isPastTime(date, time)) return { ok: false, reason: "使用时间已过" };
+    return { ok: true, reason: "可预约" };
+  }
+
+  function isBooked(date, court, time) {
+    return getBookings().some(b => b.date === date && b.court === court && b.time === time);
+  }
+
+  function init() {
+    initDefaultPosts();
+    document.getElementById("dateInput").value = today();
+    document.getElementById("statusDateInput").value = today();
+
+    document.getElementById("dateInput").addEventListener("change", () => {
+      selectedTime = "";
+      selectedCourt = null;
+      document.getElementById("timeHint").textContent = "共8段";
+      document.getElementById("courtHint").textContent = "共6片";
+      renderTimes();
+      renderCourts();
+    });
+
+    document.getElementById("statusDateInput").addEventListener("change", renderStatus);
+
+    renderPosts();
+    renderTimes();
+    renderCourts();
+    renderMine();
+    renderStatus();
+  }
+
+  function renderTimes() {
+    const wrap = document.getElementById("timeList");
+    const date = document.getElementById("dateInput").value;
+    wrap.innerHTML = "";
+
+    times.forEach(time => {
+      const state = isDateAllowed(date, time.value);
+      const btn = document.createElement("button");
+      btn.className = "time-btn" + (selectedTime === time.value ? " selected" : "");
+      btn.innerHTML = `<span>${time.label} ${time.value}</span><small>${state.reason}</small>`;
+      btn.onclick = () => {
+        selectedTime = time.value;
+        selectedCourt = null;
+        document.getElementById("timeHint").textContent = `${time.label} ${time.value}`;
+        renderTimes();
+        renderCourts();
+      };
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderCourts() {
+    const date = document.getElementById("dateInput").value;
+    const wrap = document.getElementById("courtGrid");
+    wrap.innerHTML = "";
+
+    courts.forEach(court => {
+      const dateState = isDateAllowed(date, selectedTime);
+      const booked = selectedTime && isBooked(date, court, selectedTime);
+      const fixed = selectedTime && isFixedDisabled(date, court, selectedTime);
+      const disabled = selectedTime && (!dateState.ok || booked || fixed);
+
+      let text = "请先选择时间段";
+      if (selectedTime) {
+        if (!dateState.ok) text = dateState.reason;
+        else if (booked) text = "已被预约";
+        else if (fixed) text = "固定不可预约";
+        else text = "可预约";
+      }
+
+      const btn = document.createElement("button");
+      btn.className = "court" + (selectedCourt === court ? " selected" : "") + (disabled ? " disabled" : "");
+      btn.innerHTML = `<b>${court}号场地</b><span>${text}</span>`;
+      btn.onclick = () => {
+        if (!selectedTime) return toast("请先选择时间段");
+        if (disabled) return toast(text);
+        selectedCourt = court;
+        document.getElementById("courtHint").textContent = `${court}号场地`;
+        renderCourts();
+      };
+      wrap.appendChild(btn);
+    });
+  }
+
+  function submitBooking() {
+    const date = document.getElementById("dateInput").value;
+    const name = document.getElementById("nameInput").value.trim();
+    const phone = document.getElementById("phoneInput").value.trim();
+
+    if (!date) return toast("请选择预约日期");
+    if (!name) return toast("请输入真实姓名");
+    if (!/^1\d{10}$/.test(phone)) return toast("请输入正确的手机号");
+    if (!selectedTime) return toast("请选择时间段");
+    if (!selectedCourt) return toast("请选择场地");
+
+    const dateState = isDateAllowed(date, selectedTime);
+    if (!dateState.ok) return toast(dateState.reason);
+    if (isBooked(date, selectedCourt, selectedTime)) return toast("该时间段已被预约");
+    if (isFixedDisabled(date, selectedCourt, selectedTime)) return toast("该场地该时段固定不可预约");
+
+    saveBooking({ date, court: selectedCourt, time: selectedTime, name, phone });
+
+    toast("预约成功");
+    selectedTime = "";
+    selectedCourt = null;
+    document.getElementById("nameInput").value = "";
+    document.getElementById("phoneInput").value = "";
+
+    renderTimes();
+    renderCourts();
+    renderMine();
+    renderStatus();
+  }
+
+  function renderMine() {
+    const wrap = document.getElementById("myBookings");
+    const bookings = getBookings();
+    const todayBookings = bookings.filter(b => b.date === today());
+    const total = todayBookings.reduce((sum, b) => {
+      const t = times.find(x => x.value === b.time);
+      return sum + (t ? t.minutes : 0);
+    }, 0);
+
+    document.getElementById("totalDuration").textContent = `${Math.floor(total / 60)}小时${total % 60}分钟`;
+    document.getElementById("todayCount").textContent = `${todayBookings.length}次`;
+
+    if (!bookings.length) {
+      wrap.innerHTML = `<div class="empty">暂无预约记录<br>完成预约后会显示在这里</div>`;
+    } else {
+      wrap.innerHTML = bookings.map(b => `
+        <div class="booking-card">
+          <div class="line"><b>${b.court}号场地</b><span>${b.date}</span></div>
+          <div class="line"><span>时间段</span><strong>${b.time}</strong></div>
+          <div class="line"><span>预约人</span><strong>${b.name}</strong></div>
+          <div class="line"><span>手机号</span><strong>${b.phone}</strong></div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("mineStatusGrid").innerHTML = buildStatus(today());
+  }
+
+  function renderStatus() {
+    const date = document.getElementById("statusDateInput").value || today();
+    document.getElementById("statusGrid").innerHTML = buildStatus(date);
+  }
+
+  function buildStatus(date) {
+    const bookings = getBookings().filter(b => b.date === date);
+
+    return courts.map(court => {
+      const rows = times.map(time => {
+        const booking = bookings.find(b => b.court === court && b.time === time.value);
+        const fixed = isFixedDisabled(date, court, time.value);
+        const dateState = isDateAllowed(date, time.value);
+
+        if (booking) {
+          return `<div class="status-item"><div>${time.value}</div><div><span class="tag busy">已预约</span>${booking.name} ${booking.phone}</div></div>`;
+        }
+        if (fixed) {
+          return `<div class="status-item"><div>${time.value}</div><div><span class="tag lock">不可约</span>固定占用</div></div>`;
+        }
+        if (!dateState.ok) {
+          return `<div class="status-item"><div>${time.value}</div><div><span class="tag lock">不可约</span>${dateState.reason}</div></div>`;
+        }
+        return `<div class="status-item"><div>${time.value}</div><div><span class="tag">可预约</span></div></div>`;
+      }).join("");
+
+      return `<div class="status-court"><h3>${court}号场地</h3>${rows}</div>`;
+    }).join("");
+  }
+
+  function renderPosts() {
+    const noticeWrap = document.getElementById("noticePosts");
+    const lostWrap = document.getElementById("lostPosts");
+
+    noticeWrap.innerHTML = getPosts("notice").map(p => `
+      <div class="post"><h4>${p.title} · ${p.time}</h4><p>${escapeHtml(p.text)}</p></div>
+    `).join("");
+
+    lostWrap.innerHTML = getPosts("lost").map(p => `
+      <div class="post"><h4>${p.title} · ${p.time}</h4><p>${escapeHtml(p.text)}</p></div>
+    `).join("");
+  }
+
+  function addPost(type) {
+    const id = type === "notice" ? "noticeText" : "lostText";
+    const text = document.getElementById(id).value.trim();
+    if (!text) return toast("请输入内容");
+
+    const posts = getPosts(type);
+    posts.unshift({
+      title: type === "notice" ? "球馆公告" : "失物招领",
+      text,
+      time: today()
+    });
+
+    localStorage.setItem("fuqiangPosts_" + type, JSON.stringify(posts));
+    document.getElementById(id).value = "";
+    renderPosts();
+    toast("发布成功");
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, s => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[s]));
+  }
+
+  function switchTab(pageId, btn) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+
+    if (pageId === "minePage") renderMine();
+    if (pageId === "statusPage") renderStatus();
+  }
+
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+  }
+
+  init();
+</script>
+</body>
+</html>
